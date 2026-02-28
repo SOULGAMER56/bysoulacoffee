@@ -1,0 +1,586 @@
+/* Root Variables for Neumorphism Colors */
+:root {
+    /* Base Background - Soft warm gray */
+    --neo-bg: #EAEBF3;
+
+    /* Text Colors */
+    --neo-text-dark: #2C3A47;
+    --neo-text-light: #7A8B99;
+
+    /* Accent Colors */
+    --accent-red: #FF6B81;
+    --accent-blue: #1E90FF;
+    --accent-orange: #F7931A;
+
+    /* Shadows - Multiple stops for hyper-realism */
+    /* Light source from Top-Left */
+    --shadow-light-1: #FFFFFF;
+    --shadow-light-2: rgba(255, 255, 255, 0.7);
+    --shadow-dark-1: #C8D0E7;
+    --shadow-dark-2: rgba(200, 208, 231, 0.5);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Dark Mode Variables */
+[data-theme="dark"] {
+    --neo-bg: #1A1C23;
+
+    --neo-text-dark: #E2E8F0;
+    --neo-text-light: #94A3B8;
+
+    /* Slightly less harsh accents for dark mode */
+    --accent-red: #FF4A6B;
+    --accent-blue: #3B82F6;
+    --accent-orange: #F69019;
+
+    /* Dark mode shadow stops */
+    --shadow-light-1: rgba(255, 255, 255, 0.05);
+    --shadow-light-2: rgba(255, 255, 255, 0.03);
+    --shadow-dark-1: rgba(0, 0, 0, 0.6);
+    --shadow-dark-2: rgba(0, 0, 0, 0.4);
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--neo-bg);
+    color: var(--neo-text-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem;
+    overflow: hidden;
+}
+
+/* Main Container */
+.neo-container {
+    width: 100%;
+    max-width: 380px;
+    padding: 1.5rem 1.5rem;
+    border-radius: 36px;
+    background: var(--neo-bg);
+    /* Soft overall drop shadow for the card */
+    box-shadow:
+        15px 15px 35px var(--shadow-dark-1),
+        -15px -15px 35px var(--shadow-light-1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* ------------- TOP BAR / THEME TOGGLE ------------- */
+.theme-toggle {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--neo-bg);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+        5px 5px 10px var(--shadow-dark-1),
+        -5px -5px 10px var(--shadow-light-1);
+    transition: var(--transition-smooth);
+    outline: none;
+    z-index: 10;
+}
+
+.toggle-icon {
+    font-size: 1.2rem;
+    color: var(--neo-text-light);
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        7px 7px 15px var(--shadow-dark-1),
+        -7px -7px 15px var(--shadow-light-1);
+}
+
+.theme-toggle:hover .toggle-icon {
+    color: var(--neo-text-dark);
+}
+
+.theme-toggle:active {
+    transform: translateY(0);
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark-1),
+        inset -4px -4px 8px var(--shadow-light-1);
+}
+
+/* ------------- HEADER & AVATAR ------------- */
+.neo-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.avatar-ring {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    padding: 6px;
+    background: var(--neo-bg);
+    /* Complex layered shadow for a "raised crater" effect */
+    box-shadow:
+        10px 10px 20px var(--shadow-dark-1),
+        -10px -10px 20px var(--shadow-light-1),
+        inset 5px 5px 10px var(--shadow-light-1),
+        inset -5px -5px 10px var(--shadow-dark-1);
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--neo-bg);
+    /* Inset shadow simulating depth */
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark-1),
+        inset -4px -4px 8px var(--shadow-light-2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 5px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Give the image itself a final pop */
+    box-shadow:
+        3px 3px 6px var(--shadow-dark-2),
+        -3px -3px 6px var(--shadow-light-1);
+}
+
+.user-info {
+    margin-bottom: 0.25rem;
+}
+
+.user-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--neo-text-dark);
+    margin-bottom: 0rem;
+}
+
+.user-desc {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--neo-text-light);
+}
+
+/* ------------- ACTIONS/BUTTONS ------------- */
+.neo-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.neo-btn {
+    width: 100%;
+    background: var(--neo-bg);
+    border: none;
+    border-radius: 16px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Soft raised button shape */
+    box-shadow:
+        7px 7px 15px var(--shadow-dark-1),
+        -7px -7px 15px var(--shadow-light-1);
+    transition: var(--transition-smooth);
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--neo-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+    /* Inset well for the icon */
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark-1),
+        inset -3px -3px 6px var(--shadow-light-1);
+    color: var(--neo-text-dark);
+    flex-shrink: 0;
+    transition: var(--transition-smooth);
+}
+
+.btn-text {
+    flex-grow: 1;
+    text-align: left;
+    margin-left: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.btn-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--neo-text-dark);
+    transition: var(--transition-smooth);
+}
+
+.btn-subtitle {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--neo-text-light);
+}
+
+.btn-arrow i {
+    font-size: 1.2rem;
+    color: var(--neo-text-light);
+    transition: var(--transition-smooth);
+}
+
+/* Hover and Active States */
+.neo-btn:hover {
+    box-shadow:
+        10px 10px 22px var(--shadow-dark-1),
+        -10px -10px 22px var(--shadow-light-1);
+    transform: translateY(-2px);
+}
+
+.neo-btn:active {
+    transform: translateY(2px);
+    /* Snap to an inset shadow to feel like a real pressed button */
+    box-shadow:
+        inset 5px 5px 10px var(--shadow-dark-1),
+        inset -5px -5px 10px var(--shadow-light-1);
+}
+
+/* Color specific icon states */
+.upi-btn:hover .btn-icon {
+    color: var(--accent-red);
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark-1),
+        inset -3px -3px 6px var(--shadow-light-1),
+        0 0 15px rgba(255, 107, 129, 0.4);
+    /* Glow effect on hover */
+}
+
+.paypal-btn:hover .btn-icon {
+    color: var(--accent-blue);
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark-1),
+        inset -3px -3px 6px var(--shadow-light-1),
+        0 0 15px rgba(30, 144, 255, 0.4);
+}
+
+.crypto-btn:hover .btn-icon {
+    color: var(--accent-orange);
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark-1),
+        inset -3px -3px 6px var(--shadow-light-1),
+        0 0 15px rgba(247, 147, 26, 0.4);
+}
+
+.neo-btn:hover .btn-arrow i {
+    transform: translateX(4px);
+    color: var(--neo-text-dark);
+}
+
+/* ------------- FOOTER ------------- */
+.neo-footer {
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--neo-text-light);
+    letter-spacing: 0.3px;
+    margin-top: 0;
+    padding-top: 1rem;
+    position: relative;
+    width: 70%;
+}
+
+/* Custom Neumorphic Divider */
+.neo-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: var(--neo-bg);
+    /* Divider shadow creates a ridge */
+    box-shadow:
+        inset 1px 1px 2px var(--shadow-dark-1),
+        inset -1px -1px 2px var(--shadow-light-1);
+    border-radius: 2px;
+}
+
+/* ------------- CRYPTO MODAL ------------- */
+.crypto-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.crypto-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--neo-bg);
+    width: 90%;
+    max-width: 360px;
+    padding: 2.5rem;
+    border-radius: 32px;
+    box-shadow:
+        15px 15px 35px rgba(0, 0, 0, 0.2),
+        -15px -15px 35px rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.crypto-modal.active .modal-content {
+    transform: scale(1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--neo-bg);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--neo-text-dark);
+    font-size: 1.4rem;
+    box-shadow:
+        5px 5px 10px var(--shadow-dark-1),
+        -5px -5px 10px var(--shadow-light-1);
+    transition: var(--transition-smooth);
+}
+
+.close-modal:hover {
+    color: var(--accent-red);
+}
+
+.close-modal:active {
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark-1),
+        inset -3px -3px 6px var(--shadow-light-1);
+}
+
+.modal-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--neo-text-dark);
+    margin-bottom: 1rem;
+}
+
+.crypto-selector {
+    position: relative;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.crypto-select {
+    width: 100%;
+    appearance: none;
+    background: var(--neo-bg);
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--neo-text-dark);
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    box-shadow:
+        inset 5px 5px 10px var(--shadow-dark-1),
+        inset -5px -5px 10px var(--shadow-light-1);
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.crypto-select:focus {
+    box-shadow:
+        inset 6px 6px 12px var(--shadow-dark-1),
+        inset -6px -6px 12px var(--shadow-light-1);
+}
+
+.select-icon {
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--neo-text-light);
+    font-size: 1.4rem;
+    pointer-events: none;
+}
+
+.qr-container {
+    width: 180px;
+    height: 180px;
+    padding: 12px;
+    background: var(--neo-bg);
+    border-radius: 20px;
+    box-shadow:
+        inset 5px 5px 10px var(--shadow-dark-1),
+        inset -5px -5px 10px var(--shadow-light-1);
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.qr-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    mix-blend-mode: darken;
+}
+
+[data-theme="dark"] .qr-img {
+    filter: invert(0.8) hue-rotate(180deg);
+    mix-blend-mode: lighten;
+}
+
+.wallet-label {
+    font-size: 0.8rem;
+    color: var(--neo-text-light);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.copy-btn {
+    width: 100%;
+    background: var(--neo-bg);
+    border: none;
+    border-radius: 16px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow:
+        5px 5px 10px var(--shadow-dark-1),
+        -5px -5px 10px var(--shadow-light-1);
+    transition: var(--transition-smooth);
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.copy-text {
+    font-size: 0.85rem;
+    color: var(--neo-text-dark);
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 15px;
+}
+
+.copy-icon-bg {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--neo-bg);
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--neo-text-light);
+    box-shadow:
+        inset 2px 2px 5px var(--shadow-dark-1),
+        inset -2px -2px 5px var(--shadow-light-1);
+    transition: var(--transition-smooth);
+}
+
+.copy-btn:hover {
+    box-shadow:
+        7px 7px 15px var(--shadow-dark-1),
+        -7px -7px 15px var(--shadow-light-1);
+    transform: translateY(-2px);
+}
+
+.copy-btn:hover .copy-icon-bg {
+    color: var(--accent-orange);
+}
+
+.copy-btn:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark-1),
+        inset -3px -3px 6px var(--shadow-light-1);
+}
+
+.copy-feedback {
+    font-size: 0.85rem;
+    color: #10B981;
+    /* Success green */
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.copy-feedback.show {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SouL | Creator Support</title>
+    <!-- Modern Sans-serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="neo-container">
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+            <div class="toggle-icon">
+                <i class='bx bx-moon'></i>
+            </div>
+        </button>
+
+        <!-- Header -->
+        <header class="neo-header">
+            <div class="avatar-ring">
+                <div class="avatar-inner">
+                    <img src="logo.png" alt="SouL Logo" class="profile-img">
+                </div>
+            </div>
+
+            <div class="user-info">
+                <h1 class="user-title">SouL</h1>
+                <p class="user-desc">Fuel the Journey With a Coffee</p>
+            </div>
+
+        </header>
+
+        <!-- Payment Actions -->
+        <main class="neo-actions">
+
+            <!-- Primary Action -->
+            <button class="neo-btn upi-btn" id="upi-btn">
+                <div class="btn-icon">
+                    <i class='bx bx-qr-scan'></i>
+                </div>
+                <div class="btn-text">
+                    <span class="btn-title">UPI Payment</span>
+                    <span class="btn-subtitle">Fast & Secure</span>
+                </div>
+                <div class="btn-arrow">
+                    <i class='bx bx-chevron-right'></i>
+                </div>
+            </button>
+
+            <!-- Secondary Action -->
+            <button class="neo-btn paypal-btn" id="paypal-btn">
+                <div class="btn-icon">
+                    <i class='bx bxl-paypal'></i>
+                </div>
+                <div class="btn-text">
+                    <span class="btn-title">PayPal</span>
+                    <span class="btn-subtitle">International Support</span>
+                </div>
+                <div class="btn-arrow">
+                    <i class='bx bx-chevron-right'></i>
+                </div>
+            </button>
+            <!-- Tertiary Action -->
+            <button class="neo-btn crypto-btn" id="crypto-btn">
+                <div class="btn-icon">
+                    <i class='bx bx-bitcoin'></i>
+                </div>
+                <div class="btn-text">
+                    <span class="btn-title">Crypto Payment</span>
+                    <span class="btn-subtitle">Crypto Currency Support</span>
+                </div>
+                <div class="btn-arrow">
+                    <i class='bx bx-chevron-right'></i>
+                </div>
+            </button>
+
+        </main>
+
+        <!-- Subtle Footer -->
+        <footer class="neo-footer">
+            <p>Crafting software, creative visuals, and blending code with design.</p>
+        </footer>
+
+    </div>
+
+    <!-- Crypto Popup Modal -->
+    <div class="crypto-modal" id="crypto-modal">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Close" id="close-modal">
+                <i class='bx bx-x'></i>
+            </button>
+            <h3 class="modal-title">Crypto Payment</h3>
+
+            <div class="crypto-selector">
+                <select id="crypto-select" class="crypto-select">
+                    <option value="btc">Bitcoin (BTC)</option>
+                    <option value="eth">Ethereum (ETH)</option>
+                    <option value="sol">Solana (SOL)</option>
+                    <option value="usdc">USDC (ERC-20)</option>
+                    <option value="usdt">USDT (ERC-20)</option>
+                </select>
+                <i class='bx bx-chevron-down select-icon'></i>
+            </div>
+
+            <div class="qr-container">
+                <img src="crypto-qr/btc.png" alt="Crypto QR Code" class="qr-img" id="qr-img">
+            </div>
+            <p class="wallet-label">Wallet Address</p>
+            <button class="copy-btn" id="copy-btn">
+                <span class="copy-text">bc1qe02plt802z7jvuhazdyy48qcukxz9u2gdwg2xa</span>
+                <div class="copy-icon-bg">
+                    <i class='bx bx-copy'></i>
+                </div>
+            </button>
+            <div class="copy-feedback" id="copy-feedback">Copied!</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
